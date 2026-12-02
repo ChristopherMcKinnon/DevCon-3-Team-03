@@ -151,7 +151,7 @@ Transform:
   m_GameObject: {fileID: 20058256}
   serializedVersion: 2
   m_LocalRotation: {x: -0.027677068, y: 0.6081492, z: -0.02125558, w: 0.7930553}
-  m_LocalPosition: {x: 4.0208845, y: 1.6221052, z: -3.6902509}
+  m_LocalPosition: {x: 4, y: 1.6221052, z: -3.6902509}
   m_LocalScale: {x: 0.14464101, y: 1, z: 7.5359}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -236,7 +236,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 20058256}
   serializedVersion: 4
-  m_Mass: 1
+  m_Mass: 2
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -247,7 +247,7 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
@@ -368,7 +368,7 @@ GameObject:
   - component: {fileID: 346841024}
   - component: {fileID: 346841023}
   - component: {fileID: 346841022}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -611,7 +611,7 @@ GameObject:
   - component: {fileID: 831610779}
   - component: {fileID: 831610778}
   - component: {fileID: 831610777}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -825,7 +825,7 @@ Transform:
   m_GameObject: {fileID: 979667654}
   serializedVersion: 2
   m_LocalRotation: {x: -0.027677126, y: -0.6081492, z: 0.021255655, w: 0.7930553}
-  m_LocalPosition: {x: -4.379116, y: 1.3831776, z: -3.5231776}
+  m_LocalPosition: {x: -4, y: 1.622105, z: -3.690251}
   m_LocalScale: {x: 0.14464101, y: 1, z: 7.5359}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -910,7 +910,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 979667654}
   serializedVersion: 4
-  m_Mass: 1
+  m_Mass: 2
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -921,7 +921,7 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
@@ -941,7 +941,7 @@ GameObject:
   - component: {fileID: 1126325663}
   - component: {fileID: 1126325662}
   - component: {fileID: 1126325661}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall Top
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1183,7 +1183,7 @@ GameObject:
   - component: {fileID: 1358474867}
   - component: {fileID: 1358474866}
   - component: {fileID: 1358474865}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1423,7 +1423,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1729151748}
   serializedVersion: 4
-  m_Mass: 1
+  m_Mass: 0.5
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
