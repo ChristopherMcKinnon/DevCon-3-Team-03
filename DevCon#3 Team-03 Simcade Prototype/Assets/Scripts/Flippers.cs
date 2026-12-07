@@ -4,12 +4,12 @@ using UnityEngine;
 
 public class NewBehaviourScript : MonoBehaviour
 {
-    [SerializeField] private GameObject FlipperLeft;
-    [SerializeField] private GameObject FlipperRight;
-    [SerializeField] private Rigidbody FlipperLeftRB;
-    [SerializeField] private Rigidbody FlipperRightRB;
+    [SerializeField] private GameObject FlipperLeftHinge;
+    [SerializeField] private GameObject FlipperRightHinge;
 
     [SerializeField] private float FlipAngle;
+    [SerializeField] private float StartAngle;
+    [SerializeField] private float FlipSpeed;
     private enum FlipperSide
     {
         left,
@@ -17,6 +17,9 @@ public class NewBehaviourScript : MonoBehaviour
     }
     private FlipperSide left;
     private FlipperSide right;
+
+    private bool leftFlipperDown;
+    private bool rightFlipperDown;
     // Start is called before the first frame update
     void Start()
     {
@@ -28,29 +31,96 @@ public class NewBehaviourScript : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
 
-            SwingFlipper(left);
+            leftFlipperDown = true;
+        }
+        else
+        {
+            //leftFlipperDown = false;
         }
         if (Input.GetMouseButtonDown(1))
         {
 
-            SwingFlipper(right);
+            rightFlipperDown = true;
+        }
+        else
+        {
+            //rightFlipperDown = false;
         }
     }
-    void SwingFlipper(FlipperSide Flipper)
+    void SwingFlipper(FlipperSide Flipper) // To be used in FixedUpdate()
     {
-        // GetComponent<Rigidbody2D>().AddTorque(360, ForceMode2D.Impulse);
-        if (Flipper == FlipperSide.left && FlipperLeft.transform.eulerAngles.y > -100) // Use a flip buffer instead later
+        if (Flipper == FlipperSide.right)
         {
-            FlipperLeftRB.AddTorque(new Vector3(0, -1000, 0), ForceMode.Force);
+            
+            Quaternion targetRotation = Quaternion.Euler(new Vector3(0, 180-StartAngle+FlipAngle, 0));
+            Quaternion currentRotation = FlipperRightHinge.transform.rotation;
+            
+            FlipperRightHinge.transform.rotation = Quaternion.RotateTowards(
+                currentRotation,
+                targetRotation,
+                FlipSpeed * Time.deltaTime);
+            if (currentRotation == targetRotation)
+            {
+                rightFlipperDown = false;
+            }
         }
-        if (Flipper == FlipperSide.right && FlipperRight.transform.eulerAngles.y < 100) // Use a flip buffer instead later
+        if (Flipper == FlipperSide.left)
         {
-            FlipperRightRB.AddTorque(new Vector3(0, 1000, 0), ForceMode.Force);
+            Quaternion targetRotation = Quaternion.Euler(new Vector3(0, StartAngle-FlipAngle, 0));
+            Quaternion currentRotation = FlipperLeftHinge.transform.rotation;
+            FlipperLeftHinge.transform.rotation = Quaternion.RotateTowards(
+                currentRotation,
+                targetRotation,
+                FlipSpeed * Time.deltaTime);
+            if (currentRotation == targetRotation)
+            {
+                leftFlipperDown = false;
+            }
+        }
+    }
+    private void ResetFlipper(FlipperSide Flipper)
+    {
+        if (Flipper == FlipperSide.right)
+        {
+            Quaternion targetRotation = Quaternion.Euler(new Vector3(0, 180-StartAngle, 0));
+            Quaternion currentRotation = FlipperRightHinge.transform.rotation;
+            FlipperRightHinge.transform.rotation = Quaternion.RotateTowards(
+                currentRotation,
+                targetRotation,
+                50*Time.deltaTime
+                );
+        }
+        if (Flipper == FlipperSide.left)
+        {
+            Quaternion targetRotation = Quaternion.Euler(new Vector3(0, StartAngle, 0));
+            Quaternion currentRotation = FlipperLeftHinge.transform.rotation;
+            FlipperLeftHinge.transform.rotation = Quaternion.RotateTowards(
+                currentRotation,
+                targetRotation,
+                50 * Time.deltaTime
+                );
         }
     }
     private void FixedUpdate()
     {
-
+        if (rightFlipperDown == true)
+        {
+            Debug.Log("Flipper Right Down");
+            SwingFlipper(FlipperSide.right);
+        } 
+        else if (rightFlipperDown == false)
+        {
+            ResetFlipper(FlipperSide.right);
+        }
+        if (leftFlipperDown == true)
+        {
+            Debug.Log($"Flipper Left Down");
+            SwingFlipper(FlipperSide.left);
+        }
+        else if (leftFlipperDown == false)
+        {
+            ResetFlipper(FlipperSide.left);
+        }
         /*
         Quaternion targetRotation = Quaternion.Euler(new Vector3(0, FlipAngle, 0));
         // Constantly move the rotation to
@@ -66,17 +136,7 @@ public class NewBehaviourScript : MonoBehaviour
             50*Time.deltaTime);
         
         */
-        if (FlipperRight.transform.eulerAngles.y > 120)
-        {
-            FlipperRight.transform.eulerAngles = new Vector3(0, FlipAngle, 0);
-            FlipperRightRB.angularVelocity = new Vector3(0, 0, 0);
-        }
-        if (FlipperLeft.transform.eulerAngles.y < 240)
-        {
-            Debug.Log("hi");
-            FlipperLeft.transform.eulerAngles = new Vector3(0, -FlipAngle, 0);
-            FlipperLeftRB.angularVelocity = new Vector3(0, 0, 0);
-        }
-        
+
+
     }
 }
