@@ -10,6 +10,7 @@ public class NewBehaviourScript : MonoBehaviour
     [SerializeField] private float FlipAngle;
     [SerializeField] private float StartAngle;
     [SerializeField] private float FlipSpeed;
+    [SerializeField] private float ResetSpeed;
     private enum FlipperSide
     {
         left,
@@ -87,7 +88,7 @@ public class NewBehaviourScript : MonoBehaviour
             FlipperRightHinge.transform.rotation = Quaternion.RotateTowards(
                 currentRotation,
                 targetRotation,
-                50*Time.deltaTime
+                ResetSpeed * Time.deltaTime
                 );
         }
         if (Flipper == FlipperSide.left)
@@ -97,7 +98,7 @@ public class NewBehaviourScript : MonoBehaviour
             FlipperLeftHinge.transform.rotation = Quaternion.RotateTowards(
                 currentRotation,
                 targetRotation,
-                50 * Time.deltaTime
+                ResetSpeed * Time.deltaTime
                 );
         }
     }
