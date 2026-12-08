@@ -6,9 +6,9 @@ PhysicMaterial:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Rubber Wall
-  dynamicFriction: 0.35
-  staticFriction: 0.45
-  bounciness: 0.85
-  frictionCombine: 0
-  bounceCombine: 3
+  m_Name: Glass Roof Phys Mat
+  dynamicFriction: 0
+  staticFriction: 0
+  bounciness: 0
+  frictionCombine: 1
+  bounceCombine: 1
