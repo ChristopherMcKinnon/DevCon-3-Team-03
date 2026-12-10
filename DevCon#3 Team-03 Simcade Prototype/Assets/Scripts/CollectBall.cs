@@ -10,6 +10,11 @@ public class CollectBall : MonoBehaviour
         {
             collider.gameObject.SetActive(false);
             // Transition to win screen for real game
+
+        }
+        else
+        {
+            
         }
     }
 }
