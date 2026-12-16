@@ -36,16 +36,15 @@ Furthermore, creating the flipper joints requires the usage of Unity’s hinge j
 
 Lastly, any mathematics, angles weights, scale,, and general knowledge can be found here: [https\://physicsofpinball.com/\#chapters](https://physicsofpinball.com/#chapters) [https\://pinside.com/pinball/forum/topic/whats-your-angle-on-pinball](https://pinside.com/pinball/forum/topic/whats-your-angle-on-pinball)
 
-Example of an arcade pinball machine: [https\://youtu.be/aCOhLd9uXBs](https://youtu.be/aCOhLd9uXBs)Example of scoring system: [![Pinball Machine Reference Image][image1]](https://github.com/ChristopherMcKinnon/DevCon-3-Team-03/blob/Christopher-Branch/DocumentationMedia/PinballRef.png)
+Example of an arcade pinball machine: [https\://youtu.be/aCOhLd9uXBs](https://youtu.be/aCOhLd9uXBs)Example of scoring system: ![Pinball Machine Reference Image](https://raw.githubusercontent.com/ChristopherMcKinnon/DevCon-3-Team-03/Christopher-Branch/DocumentationMedia/PinballRef.png)
 
 # **Iterations:**
 
-[**![Iteration 2 Image][image2]**](https://github.com/ChristopherMcKinnon/DevCon-3-Team-03/blob/Christopher-Branch/DocumentationMedia/iteration2.png)
+![Iteration 2 Image](https://raw.githubusercontent.com/ChristopherMcKinnon/DevCon-3-Team-03/Christopher-Branch/DocumentationMedia/iteration2.png)
 
 Flippers Iteration \#2: Flippers now Quaterionion.RotateTowards() a certain calculated angle Issues: If too fast, ball can pass through the flipper on hit Doesn’t use torque, which is likely more realistic
 
-[![Iteration 3 Image][image3]](https://github.com/ChristopherMcKinnon/DevCon-3-Team-03/blob/Christopher-Branch/DocumentationMedia/iteration3.png)
-
+![Iteration 3 Image](https://raw.githubusercontent.com/ChristopherMcKinnon/DevCon-3-Team-03/refs/heads/Christopher-Branch/DocumentationMedia/iteration3.png)
 Flippers Iteration \#3: Using a hinge joint with both spring and motor enabled, the flippers can apply realistic physics around the anchor of the joint and reset naturally as well
 
 # **Extra Citations:**
