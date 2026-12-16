@@ -54,7 +54,7 @@ public class PlayerController : MonoBehaviour
         // Perform movement
         if (redirectPossible && redirectRequest)
         {
-            Vector3 targetDirection = new Vector3(Input.GetAxis("Horizontal"), 0f, Input.GetAxis("Vertical")).normalized;
+            Vector3 targetDirection = new Vector3(Input.GetAxis("Horizontal"), 0.25f, Input.GetAxis("Vertical")).normalized;
             RigidBody.AddForce(targetDirection * redirectStrength, ForceMode.Impulse);
             redirectPossible = false;
         }
