@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
 {
     private int Score;
     [SerializeField] private TextMeshProUGUI ScoreText;
+    [SerializeField] private TextMeshProUGUI CooldownText;
 
     // Start is called before the first frame update
     void Start()
@@ -23,5 +24,16 @@ public class GameManager : MonoBehaviour
     {
         Score += ScoreIncrease;
         ScoreText.text = $"Score: {Score}";
+    }
+    public void UpdateCooldown(float Cooldown)
+    {
+        if (Cooldown == 0)
+        {
+            CooldownText.text = $"Boost: Ready!";
+        } else
+        {
+            CooldownText.text = $"Boost: {Cooldown}s";
+
+        }
     }
 }

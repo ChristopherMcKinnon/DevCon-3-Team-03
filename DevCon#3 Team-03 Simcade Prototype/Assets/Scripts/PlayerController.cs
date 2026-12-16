@@ -10,6 +10,9 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private float cooldownTime;
     [SerializeField] private float redirectStrength;
+    [SerializeField] private GameObject GameManagerObj;
+    private GameManager GameManager;
+
     private Rigidbody RigidBody;
     // Start is called before the first frame update
     void Awake()
@@ -18,7 +21,7 @@ public class PlayerController : MonoBehaviour
         redirectPossible = true;
         cooldownTimer = cooldownTime;
         RigidBody = transform.GetComponent<Rigidbody>();
-
+        GameManager = GameManagerObj.GetComponent<GameManager>();
     }
 
     // Update is called once per frame
@@ -36,6 +39,7 @@ public class PlayerController : MonoBehaviour
         if (cooldownTimer > 0 && redirectPossible == false)
         {
             cooldownTimer -= Time.deltaTime;
+            GameManager.UpdateCooldown(Mathf.Round(cooldownTimer));
             if (cooldownTimer <= 0)
             {
                 redirectPossible = true;
