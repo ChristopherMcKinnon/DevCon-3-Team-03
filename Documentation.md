@@ -39,14 +39,16 @@ https://youtu.be/aCOhLd9uXBs
 Example of scoring system:
 ![Pinball Machine Reference Image](./DocumentationMedia/PinballRef.png)
 
-#Iterations:
+# Iterations:
 ![Iteration 2 Image](./DocumentationMedia/iteration2.png)
+
 Flippers Iteration #2: Flippers now Quaterionion.RotateTowards() a certain calculated angle
 Issues:
 If too fast, ball can pass through the flipper on hit
 Doesn’t use torque, which is likely more realistic
 
 ![Iteration 3 Image](./DocumentationMedia/iteration3.png)
+
 Flippers Iteration #3:
 Using a hinge joint with both spring and motor enabled, the flippers can apply realistic physics around the anchor of the joint and reset naturally as well
 
