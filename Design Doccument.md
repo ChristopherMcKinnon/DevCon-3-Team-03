@@ -24,6 +24,16 @@ Hole Traps:
 
 The board has multiple holes scattered around, adding an extra hazard to play around. The pinball falling in the hole results in a game end.
 
+# **Player Experience**
+
+The player should find that they have a versatile tool at their disposal that still requires a bit of skill to master. They could preserve it for escaping a direction towards the holes, opting to use it in a direction where they will score more points, or even as a last ditch effort in escaping upward out of a hole if timed right.
+
+# **Audio**
+
+When the player used the dash mechanic, a dash sound effect plays. This was added to give more feedback to the player, as well as adding more "oomph" to the dash.
+
+Alongside the dash sound, the pins each have their own unique sound effect. Smaller pins produce a high pitched "ding" when hit, providing satisfying audio feedback to the player. Larger pins produce an even higher-pitched sound, helping communicate their increased point value and making them feel more rewarding to hit.
+
 # **Metrics Research**
 
 ### **Board Physics**
