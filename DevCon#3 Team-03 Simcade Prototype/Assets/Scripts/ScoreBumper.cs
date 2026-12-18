@@ -18,6 +18,7 @@ public class ScoreBumper : MonoBehaviour
         if (collider.transform.GetComponent<TagPlayer>())
         {
             GameManager.UpdateScore(Score);
+            GetComponent<AudioSource>().Play();
         }
     }
 }

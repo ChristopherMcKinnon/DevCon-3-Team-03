@@ -73,6 +73,7 @@ public class PlayerController : MonoBehaviour
             RigidBody.velocity *= 0.75f;
             RigidBody.AddForce(targetDirection * redirectStrength, ForceMode.Impulse);
             redirectPossible = false;
+            GetComponent<AudioSource > ().Play();
         }
     }
 }
