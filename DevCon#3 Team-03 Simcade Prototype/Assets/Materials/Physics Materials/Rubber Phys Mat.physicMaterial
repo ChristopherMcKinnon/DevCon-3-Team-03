@@ -9,6 +9,6 @@ PhysicMaterial:
   m_Name: Rubber Phys Mat
   dynamicFriction: 0.35
   staticFriction: 0.45
-  bounciness: 0.85
+  bounciness: 0.75
   frictionCombine: 0
   bounceCombine: 3

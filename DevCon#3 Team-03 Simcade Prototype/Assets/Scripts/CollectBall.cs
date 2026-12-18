@@ -4,12 +4,20 @@ using UnityEngine;
 
 public class CollectBall : MonoBehaviour
 {
+    [SerializeField] private GameObject GameManagerObj;
+    [SerializeField] private GameManager GameManager;
+
+    void Awake()
+    {
+        GameManager = GameManagerObj.GetComponent<GameManager>();
+    }
     void OnCollisionEnter(Collision collider)
     {
-        if (collider.transform.GetComponent<TagPlayer>())
+        Debug.Log($"yeah");
+        if (collider.gameObject.name == "Player Ball")
         {
-            collider.gameObject.SetActive(false);
             // Transition to win screen for real game
+            GameManager.EndGame();
         }
     }
 }
